@@ -1,0 +1,195 @@
+{
+  "paper": "FIDLAr: Forecast-Informed Deep Learning Architecture for Flood Mitigation",
+  "dataset_url": "https://raw.githubusercontent.com/JimengShi/FIDLAR/main/data/Merged-update_hourly.csv",
+  "data_rows": 96432,
+  "data_start": "1/1/10 00:00",
+  "data_end": "12/31/20 23:00",
+  "features": 16,
+  "past_hours": 72,
+  "forecast_hours": 24,
+  "window_stride_hours": 6,
+  "split_rows": [
+    77145,
+    86788
+  ],
+  "train_windows": 12842,
+  "validation_windows": 1591,
+  "test_windows": 1592,
+  "input_feature_count": 16,
+  "future_covariates": [
+    "MEAN_RAIN",
+    "WS_S4",
+    "gate controls (5)",
+    "pump controls (2)"
+  ],
+  "target_columns": [
+    "WS_S1",
+    "TWS_S25A",
+    "TWS_S25B",
+    "TWS_S26"
+  ],
+  "flood_threshold_ft": 3.5,
+  "threshold_loss_weight": 10.0,
+  "epochs": 12,
+  "batch_size": 256,
+  "seed": 42,
+  "device": "CPU",
+  "missing_values": "filled with 0.0 to match the public preprocessing",
+  "models": {
+    "Persistence": {
+      "mae_ft": 0.9034855365753174,
+      "rmse_ft": 1.1154911518096924,
+      "flood_events": 916,
+      "flood_recall": 0.19541484716157206,
+      "flood_precision": 0.15868794326241134,
+      "flood_f1": 0.175146771037182,
+      "false_alarm_points": 949
+    },
+    "MLP-MSE": {
+      "mae_ft": 0.13850098848342896,
+      "rmse_ft": 0.17518985271453857,
+      "flood_events": 916,
+      "flood_recall": 0.44759825327510916,
+      "flood_precision": 0.8798283261802575,
+      "flood_f1": 0.5933429811866859,
+      "false_alarm_points": 56,
+      "training_seconds": 7.241419400001178
+    },
+    "MLP-Flood-weighted": {
+      "mae_ft": 0.13919511437416077,
+      "rmse_ft": 0.17660142481327057,
+      "flood_events": 916,
+      "flood_recall": 0.6724890829694323,
+      "flood_precision": 0.7680798004987531,
+      "flood_f1": 0.7171129220023282,
+      "false_alarm_points": 186,
+      "training_seconds": 2.9825548000080744
+    }
+  },
+  "validation_histories": {
+    "MLP-MSE": [
+      {
+        "epoch": 1,
+        "train_loss": 0.03405271189510962,
+        "validation_loss": 0.009360577911138535
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.003715377343022113,
+        "validation_loss": 0.0017565550515428185
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.00136794243666032,
+        "validation_loss": 0.001279846765100956
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0011073476199608653,
+        "validation_loss": 0.001232439768500626
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0009854283103712972,
+        "validation_loss": 0.0010432625422254205
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0008724592305730586,
+        "validation_loss": 0.0008956899982877076
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0008158525540403502,
+        "validation_loss": 0.0007765335612930357
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0007581281546395103,
+        "validation_loss": 0.0007280096178874373
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0007219024917883591,
+        "validation_loss": 0.0007915706373751163
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0007128641817674797,
+        "validation_loss": 0.0006599704502150416
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0006766111499841968,
+        "validation_loss": 0.0006981132901273668
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0006629610218150778,
+        "validation_loss": 0.0006900164298713207
+      }
+    ],
+    "MLP-Flood-weighted": [
+      {
+        "epoch": 1,
+        "train_loss": 0.035513145989075415,
+        "validation_loss": 0.010515634901821613
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0042141943952904715,
+        "validation_loss": 0.001899651368148625
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0015761716378841991,
+        "validation_loss": 0.0014854735927656293
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.00124792850233604,
+        "validation_loss": 0.0012424741871654987
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0011335401295586665,
+        "validation_loss": 0.0010217087110504508
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0009787155890031887,
+        "validation_loss": 0.0010557976784184575
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0008969438551228045,
+        "validation_loss": 0.000811950012575835
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0008239503539045653,
+        "validation_loss": 0.0007386940415017307
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0008232160920107248,
+        "validation_loss": 0.0007614162168465555
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0007565919805050223,
+        "validation_loss": 0.0006672096787951887
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0007179650769547514,
+        "validation_loss": 0.0006540487520396709
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0006855617510046061,
+        "validation_loss": 0.0006603094516322017
+      }
+    ]
+  }
+}
